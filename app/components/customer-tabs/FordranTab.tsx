@@ -35,14 +35,6 @@ type LimitDraft = {
   beslutadAv: string;
 };
 
-type LassRow = {
-  lassNr: string;
-  bolag: string;
-  levererad: string;
-  godkandDatum: string;
-  volym: string;
-};
-
 type FordranRow = {
   kundnr: string;
   kund: string;
@@ -64,8 +56,6 @@ type FordranRow = {
   utlastning202627: string;
   utlastning202628: string;
   tilhorKundnr: string;
-  ediFaktura: string;
-  senastHamtad: string;
 };
 
 // ── Constants ──────────────────────────────────────────────────────────────────
@@ -85,20 +75,6 @@ const KREDITHISTORIK = [
   { belopp: "500 000", from: "2024-01-01", tom: "2024-12-31" },
   { belopp: "450 000", from: "2023-01-01", tom: "2023-12-31" },
   { belopp: "400 000", from: "2022-01-01", tom: "2022-12-31" },
-];
-
-const LASS_COLUMNS = [
-  { key: "lassNr", label: "LassNr" },
-  { key: "bolag", label: "Enhet" },
-  { key: "levererad", label: "Levererad" },
-  { key: "godkandDatum", label: "Godkänd datum" },
-  { key: "volym", label: "Volym" },
-] satisfies Array<{ key: string; label: string }>;
-
-const LASS_ROWS: LassRow[] = [
-  { lassNr: "L-00421", bolag: "Norra Timber", levererad: "2026-06-10", godkandDatum: "2026-06-12", volym: "42,3" },
-  { lassNr: "L-00418", bolag: "Norra Timber", levererad: "2026-06-08", godkandDatum: "2026-06-09", volym: "38,7" },
-  { lassNr: "L-00415", bolag: "Norra Skog", levererad: "2026-06-05", godkandDatum: "2026-06-06", volym: "50,1" },
 ];
 
 const FORDRAN_EX_RANTA_COLUMNS = [
@@ -122,8 +98,6 @@ const FORDRAN_EX_RANTA_COLUMNS = [
   { key: "utlastning202627", label: "Utlastning 202627", width: 150 },
   { key: "utlastning202628", label: "Utlastning 202628", width: 150 },
   { key: "tilhorKundnr", label: "Tillhör kundnr", width: 130 },
-  { key: "ediFaktura", label: "EDI Faktura", width: 110 },
-  { key: "senastHamtad", label: "Senast hämtad", width: 125 },
 ] satisfies Array<{ key: string; label: string; width?: number }>;
 
 const FORDRAN_EX_RANTA_ROWS: FordranRow[] = [
@@ -137,7 +111,7 @@ const FORDRAN_EX_RANTA_ROWS: FordranRow[] = [
     antForf20: "0", belForf20: "0",
     utlastning202625: "42 300", utlastning202626: "38 700",
     utlastning202627: "50 100", utlastning202628: "0",
-    tilhorKundnr: "—", ediFaktura: "Ja", senastHamtad: "2026-06-15",
+    tilhorKundnr: "—",
   },
 ];
 
@@ -267,7 +241,6 @@ export function FordranTab() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [openCount, setOpenCount] = useState(0);
   const [historikOpen, setHistorikOpen] = useState(false);
-  const [selectedLass, setSelectedLass] = useState<number | null>(null);
   const [selectedFordran, setSelectedFordran] = useState<number | null>(null);
 
   const fmt = (val: string) => val || "";
@@ -320,22 +293,21 @@ export function FordranTab() {
         {/* <hr className={styles.contractFlatDivider} /> */}
 
         <div className={styles.contractDataSection} style={{ padding: 16 }}>
-          <Typography className={styles.contractSectionTitle} style={{ marginBottom: 10 }}>Fordran</Typography>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 4 }}>
-            <ROField label="Belopp" value="126 400" />
-            <ROField label="Antal" value="14" />
-            <ROField label="Varav ränta – belopp" value="1 820" />
-            <ROField label="Varav ränta – antal" value="3" />
-          </div>
-
-          <hr className={styles.contractFlatDivider} />
-
-          <Typography className={styles.contractSectionTitle} style={{ marginBottom: 10 }}>Förfallet</Typography>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 4 }}>
-            <ROField label="Belopp" value="18 200" />
-            <ROField label="Antal" value="2" />
-            <ROField label="Varav ränta – belopp" value="310" />
-            <ROField label="Varav ränta – antal" value="1" />
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 4 }}>
+            <div>
+              <Typography className={styles.contractSectionTitle} style={{ marginBottom: 10 }}>Fordran</Typography>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 8 }}>
+                <ROField label="Belopp" value="126 400" />
+                <ROField label="Antal" value="14" />
+              </div>
+            </div>
+            <div>
+              <Typography className={styles.contractSectionTitle} style={{ marginBottom: 10 }}>Förfallet</Typography>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 8 }}>
+                <ROField label="Belopp" value="18 200" />
+                <ROField label="Antal" value="2" />
+              </div>
+            </div>
           </div>
 
           <hr className={styles.contractFlatDivider} />
@@ -357,20 +329,6 @@ export function FordranTab() {
             rowKey={(_row, i) => `fordran-${i}`}
             selectedRowIndex={selectedFordran}
             onRowClick={(i) => setSelectedFordran((prev) => (prev === i ? null : i))}
-          />
-        </TableSection>
-      </div>
-
-      {/* ── Tabell 2: Lass ── */}
-      <div style={{ padding: "16px 18px 0" }}>
-        <TableSection title="Utlastade eller utlastningsspärrade godkända lass som inte är fakturerade">
-          <DataTable
-            variant="line"
-            columns={LASS_COLUMNS}
-            rows={LASS_ROWS as unknown as Array<Record<string, string | undefined>>}
-            rowKey={(_row, i) => `lass-${i}`}
-            selectedRowIndex={selectedLass}
-            onRowClick={(i) => setSelectedLass((prev) => (prev === i ? null : i))}
           />
         </TableSection>
       </div>

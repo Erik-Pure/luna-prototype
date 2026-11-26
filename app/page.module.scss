@@ -2098,6 +2098,22 @@
   line-height: 24px;
 }
 
+/* Kolumnlinjer (MudTable: Bordered) */
+.tableBordered .tableHeaderCell,
+.tableBordered .tableCell {
+  border-right: 1px solid #e8ecf2;
+}
+
+/* Högerställd kolumn, t.ex. belopp (MudTd/MudTh: Style="text-align:right") */
+.tableCellAlignRight {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableCellAlignRight .tableHeaderCellLabel {
+  text-align: right;
+}
+
 .tableHeaderFillerCell {
   display: table-cell;
   position: sticky;

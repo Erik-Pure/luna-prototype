@@ -497,8 +497,6 @@ export function LeveransTab({ kundhuvudAdress }: { kundhuvudAdress: KundhuvudAdr
             <ROField label="Land" value={landLabel(kundhuvudAdress.land)} />
             <ROField label="Telefon" value={kundhuvudAdress.telefon} />
             <ROField label="E-post" value={kundhuvudAdress.epost} />
-            <ROField label="Leveransort" value={kundhuvudAdress.leveransort} />
-            <ROField label="Postnummer" value={kundhuvudAdress.postnummer} />
           </div>
         </div>
 

@@ -18,6 +18,16 @@ import { useColumnHeaderMenu } from "./shared/useColumnHeaderMenu";
 import { useSortFilterTable } from "./shared/useSortFilterTable";
 import styles from "../page.module.scss";
 
+const RIGHT_ALIGNED_COLUMN_KEYS = new Set([
+  "kontrakt12Man",
+  "fordran",
+  "kreditforsakring",
+  "internLimit",
+  "limit",
+  "omsattning2025",
+  "omsattning2026",
+]);
+
 const getCellValue = (row: Record<string, string | undefined>, columnKey: string) => row[columnKey] ?? "-";
 
 type FieldDef = { key: string; label: string; control: "text" | "date" | "select" | "checkbox"; multi?: boolean };
@@ -267,7 +277,7 @@ export function CustomerListView({
       />
 
       <div className={styles.tablesLayout}>
-        <div className={`${styles.tableContainer} ${styles.contractTableCompact}`}>
+        <div className={`${styles.tableContainer} ${styles.contractTableCompact} ${styles.tableBordered}`}>
           <div className={styles.tableScrollWrap}>
             <div className={styles.tableInner}>
               <DataTable
@@ -277,6 +287,8 @@ export function CustomerListView({
                 rowKey={(row, idx) => `${row.kundnr ?? idx}`}
                 selectedRowIndex={getDisplayRowIndex(selectedRowId)}
                 onRowClick={(displayIndex) => onSelectRow(displayRowEntries[displayIndex].originalIndex)}
+                getHeaderCellClassName={(column) => (RIGHT_ALIGNED_COLUMN_KEYS.has(column.key) ? styles.tableCellAlignRight : undefined)}
+                getCellClassName={(_row, column) => (RIGHT_ALIGNED_COLUMN_KEYS.has(column.key) ? styles.tableCellAlignRight : undefined)}
                 renderHeaderCell={(column) => (
                   <ColumnHeaderCell
                     columnKey={column.key}

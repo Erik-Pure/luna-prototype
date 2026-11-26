@@ -1,6 +1,5 @@
 "use client";
 
-import AccountBoxOutlinedIcon from "@mui/icons-material/AccountBoxOutlined";
 import BadgeOutlinedIcon from "@mui/icons-material/BadgeOutlined";
 import CommentOutlinedIcon from "@mui/icons-material/CommentOutlined";
 import ContactsOutlinedIcon from "@mui/icons-material/ContactsOutlined";
@@ -164,7 +163,6 @@ type CustomerDraft = {
   textPaKontrakt: string;
   agent: string;
   provisionAgent: string;
-  leveransdatumPaFaktura: boolean;
   inforsElavgift: string;
 };
 
@@ -234,7 +232,6 @@ const INITIAL_DRAFT: CustomerDraft = {
   textPaKontrakt: "",
   agent: "",
   provisionAgent: "",
-  leveransdatumPaFaktura: false,
   inforsElavgift: "",
 };
 
@@ -248,10 +245,10 @@ const MAX_SECTIONS_PANEL_WIDTH = 900;
 
 const CUSTOMER_SECTIONS: QuickNavSection[] = [
   { key: "allmant", label: "Allmänt" },
+  { key: "villkor", label: "Villkor" },
+  { key: "kontakt", label: "Kontaktuppgifter" },
   { key: "kundegenskaper", label: "Kundegenskapstyper" },
   { key: "kommentarer", label: "Kommentarer" },
-  { key: "kontakt", label: "Kontaktuppgifter" },
-  { key: "villkor", label: "Villkor" },
 ];
 
 
@@ -372,9 +369,6 @@ export function CustomerDetailView({ customerName, detail }: CustomerDetailViewP
               ))}
             actions={
             <>
-              <Button className={styles.contractQuickActionButton} size="small" startIcon={<AccountBoxOutlinedIcon fontSize="small" />}>
-                Kundkort
-              </Button>
               <Button className={styles.contractQuickActionButton} size="small" startIcon={<FormatListBulletedOutlinedIcon fontSize="small" />}>
                 Restorderlista
               </Button>
@@ -575,120 +569,6 @@ export function CustomerDetailView({ customerName, detail }: CustomerDetailViewP
                         <TextField fullWidth size="small" label="Lev.fönster efter" type="number" value={draft.levFonsterEfter} onChange={(e) => set("levFonsterEfter", e.target.value)} />
                         <FormHelperText sx={{ gridColumn: "1 / -1", mt: -0.5, mx: 0 }}>{LEV_FONSTER_HELP}</FormHelperText>
                       </div>
-
-                      <div style={{ marginTop: 8 }}>
-                        <FormControlLabel
-                          control={<Checkbox size="small" checked={draft.automatfaktura} onChange={(e) => set("automatfaktura", e.target.checked)} />}
-                          label={<Typography style={{ fontSize: 13 }}>Automatfaktura</Typography>}
-                        />
-                      </div>
-                    </AccordionDetails>
-                  </Accordion>
-
-                  {/* ── Kundegenskapstyper ── */}
-                  <Accordion
-                    expanded={expandedSections.has("kundegenskaper")}
-                    onChange={(_, isExpanded) => toggleSection("kundegenskaper", isExpanded)}
-                    disableGutters
-                    elevation={0}
-                    className={styles.contractSectionAccordion}
-                  >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} className={styles.contractSectionSummary}>
-                      <span className={styles.contractSectionTitleRow}>
-                        <BadgeOutlinedIcon className={styles.contractSectionIcon} />
-                        <Typography className={styles.contractSectionTitle}>Kundegenskapstyper</Typography>
-                      </span>
-                    </AccordionSummary>
-                    <AccordionDetails className={`${styles.contractSectionDetailsArea} ${!isEditingInfo ? styles.contractSectionDetailsAreaLocked : ""}`}>
-                      <div className={styles.contractModernFormGrid}>
-                        <TextField fullWidth size="small" label="EORInr" value={draft.eorInr} onChange={(e) => set("eorInr", e.target.value)} />
-                        <TextField fullWidth size="small" label="Kedjans kundnr" value={draft.kedjansKundnr} onChange={(e) => set("kedjansKundnr", e.target.value)} />
-                        <TextField fullWidth size="small" label="KVK" value={draft.kvk} onChange={(e) => set("kvk", e.target.value)} />
-                        <TextField fullWidth size="small" label="Maersk kundnr" value={draft.maerskKundNr} onChange={(e) => set("maerskKundNr", e.target.value)} />
-                        <TextField fullWidth size="small" label="Medlemsnummer Norra Skog" value={draft.medlemsnummer} onChange={(e) => set("medlemsnummer", e.target.value)} />
-                        <TextField fullWidth size="small" label="NTN" value={draft.ntn} onChange={(e) => set("ntn", e.target.value)} />
-                        <TextField fullWidth size="small" label="PRI identitet" value={draft.priIdentitet} onChange={(e) => set("priIdentitet", e.target.value)} />
-                        <TextField fullWidth size="small" label="USCI" value={draft.usci} onChange={(e) => set("usci", e.target.value)} />
-                      </div>
-                    </AccordionDetails>
-                  </Accordion>
-
-                  {/* ── Kommentarer ── */}
-                  <Accordion
-                    expanded={expandedSections.has("kommentarer")}
-                    onChange={(_, isExpanded) => toggleSection("kommentarer", isExpanded)}
-                    disableGutters
-                    elevation={0}
-                    className={styles.contractSectionAccordion}
-                  >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} className={styles.contractSectionSummary}>
-                      <span className={styles.contractSectionTitleRow}>
-                        <CommentOutlinedIcon className={styles.contractSectionIcon} />
-                        <Typography className={styles.contractSectionTitle}>Kommentarer</Typography>
-                      </span>
-                    </AccordionSummary>
-                    <AccordionDetails className={`${styles.contractSectionDetailsArea} ${!isEditingInfo ? styles.contractSectionDetailsAreaLocked : ""}`}>
-                      <div className={styles.contractModernFormGrid}>
-                        <TextField fullWidth size="small" multiline rows={3} label="Kommentar (kund)" value={draft.kommentarKund} onChange={(e) => set("kommentarKund", e.target.value)} style={{ gridColumn: "1 / -1" }} />
-                        <TextField fullWidth size="small" multiline rows={3} label="Kommentar (Business support)" value={draft.kommentarBusinessSupport} onChange={(e) => set("kommentarBusinessSupport", e.target.value)} style={{ gridColumn: "1 / -1" }} />
-                        <TextField fullWidth size="small" multiline rows={3} label="Kommentar (innesäljare)" value={draft.kommentarInnesaljare} onChange={(e) => set("kommentarInnesaljare", e.target.value)} style={{ gridColumn: "1 / -1" }} />
-                        <TextField fullWidth size="small" multiline rows={3} label="Kommentar (säljare)" value={draft.kommentarSaljare} onChange={(e) => set("kommentarSaljare", e.target.value)} style={{ gridColumn: "1 / -1" }} />
-                      </div>
-                    </AccordionDetails>
-                  </Accordion>
-
-                  {/* ── Kontaktuppgifter ── */}
-                  <Accordion
-                    expanded={expandedSections.has("kontakt")}
-                    onChange={(_, isExpanded) => toggleSection("kontakt", isExpanded)}
-                    disableGutters
-                    elevation={0}
-                    className={styles.contractSectionAccordion}
-                  >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} className={styles.contractSectionSummary}>
-                      <span className={styles.contractSectionTitleRow}>
-                        <ContactsOutlinedIcon className={styles.contractSectionIcon} />
-                        <Typography className={styles.contractSectionTitle}>Kontaktuppgifter</Typography>
-                      </span>
-                    </AccordionSummary>
-                    <AccordionDetails className={`${styles.contractSectionDetailsArea} ${!isEditingInfo ? styles.contractSectionDetailsAreaLocked : ""}`}>
-                      <Typography style={{ fontSize: 13, fontWeight: 600, color: "#2f3743", marginBottom: 10 }}>
-                        Fakturaadress
-                      </Typography>
-                      <div className={styles.contractModernFormGrid}>
-                        <TextField fullWidth size="small" label="Namn" value={draft.faktNamn} onChange={(e) => set("faktNamn", e.target.value)} style={{ gridColumn: "1 / -1" }} />
-                        <TextField fullWidth size="small" label="Adress" value={draft.faktAdress1} onChange={(e) => set("faktAdress1", e.target.value)} style={{ gridColumn: "1 / -1" }} />
-                        <TextField fullWidth size="small" label="Adress 2" value={draft.faktAdress2} onChange={(e) => set("faktAdress2", e.target.value)} style={{ gridColumn: "1 / -1" }} />
-                        <TextField fullWidth size="small" label="Postadress" value={draft.faktPostadress} onChange={(e) => set("faktPostadress", e.target.value)} />
-                        <TextField select fullWidth size="small" label="Land" value={draft.faktLand} onChange={(e) => set("faktLand", e.target.value)}>
-                          <MenuItem value="">—</MenuItem>
-                          <MenuItem value="SE">SE — Sverige</MenuItem>
-                          <MenuItem value="NO">NO — Norge</MenuItem>
-                          <MenuItem value="FI">FI — Finland</MenuItem>
-                          <MenuItem value="DK">DK — Danmark</MenuItem>
-                          <MenuItem value="DE">DE — Tyskland</MenuItem>
-                          <MenuItem value="EE">EE — Estland</MenuItem>
-                        </TextField>
-                      </div>
-
-                      <Divider className={styles.contractSectionDivider} />
-                      <div className={styles.contractModernFormGrid}>
-                        <TextField fullWidth size="small" label="Telefon" value={draft.telefon} onChange={(e) => set("telefon", e.target.value)} />
-                        <TextField fullWidth size="small" label="E-post" type="email" value={draft.epost} onChange={(e) => set("epost", e.target.value)} />
-                        <TextField fullWidth size="small" label="Leveransort" value={draft.leveransort} onChange={(e) => set("leveransort", e.target.value)} />
-                        <TextField fullWidth size="small" label="Postnummer" value={draft.postnummer} onChange={(e) => set("postnummer", e.target.value)} />
-                      </div>
-
-                      <div style={{ marginTop: 8 }}>
-                        <FormControlLabel
-                          control={<Checkbox size="small" checked={draft.samLeveransadress} onChange={(e) => set("samLeveransadress", e.target.checked)} />}
-                          label={<Typography style={{ fontSize: 13 }}>Använd samma leveransadress</Typography>}
-                        />
-                      </div>
-
-                      {!draft.samLeveransadress ? (
-                        <LeveransadressFields values={draft} onChange={set} />
-                      ) : null}
                     </AccordionDetails>
                   </Accordion>
 
@@ -790,13 +670,6 @@ export function CustomerDetailView({ customerName, detail }: CustomerDetailViewP
                         </TextField>
                         <TextField fullWidth size="small" label="Införselavgift" value={draft.inforsElavgift} onChange={(e) => set("inforsElavgift", e.target.value)}
                           slotProps={{ input: { endAdornment: <InputAdornment position="end">SEK</InputAdornment> } }} />
-                        <TextField fullWidth size="small" label="Text på kontrakt/faktura" value={draft.textPaKontrakt} onChange={(e) => set("textPaKontrakt", e.target.value)} style={{ gridColumn: "1 / -1" }} />
-                      </div>
-                      <div style={{ marginTop: 8 }}>
-                        <FormControlLabel
-                          control={<Checkbox size="small" checked={draft.leveransdatumPaFaktura} onChange={(e) => set("leveransdatumPaFaktura", e.target.checked)} />}
-                          label={<Typography style={{ fontSize: 13 }}>Leveransdatum på faktura</Typography>}
-                        />
                       </div>
 
                       <Divider className={styles.contractSectionDivider} />
@@ -808,6 +681,124 @@ export function CustomerDetailView({ customerName, detail }: CustomerDetailViewP
                         </TextField>
                         <TextField fullWidth size="small" label="Provision agent" value={draft.provisionAgent} onChange={(e) => set("provisionAgent", e.target.value)}
                           slotProps={{ input: { endAdornment: <InputAdornment position="end">%</InputAdornment> } }} />
+                      </div>
+
+                      <Divider className={styles.contractSectionDivider} />
+                      <div className={styles.contractModernFormGrid}>
+                        <TextField fullWidth size="small" label="Text på kontrakt/faktura" value={draft.textPaKontrakt} onChange={(e) => set("textPaKontrakt", e.target.value)} style={{ gridColumn: "1 / -1" }} />
+                      </div>
+                      <div style={{ marginTop: 8 }}>
+                        <FormControlLabel
+                          control={<Checkbox size="small" checked={draft.automatfaktura} onChange={(e) => set("automatfaktura", e.target.checked)} />}
+                          label={<Typography style={{ fontSize: 13 }}>Automatfaktura</Typography>}
+                        />
+                      </div>
+                    </AccordionDetails>
+                  </Accordion>
+
+                  {/* ── Kontaktuppgifter ── */}
+                  <Accordion
+                    expanded={expandedSections.has("kontakt")}
+                    onChange={(_, isExpanded) => toggleSection("kontakt", isExpanded)}
+                    disableGutters
+                    elevation={0}
+                    className={styles.contractSectionAccordion}
+                  >
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />} className={styles.contractSectionSummary}>
+                      <span className={styles.contractSectionTitleRow}>
+                        <ContactsOutlinedIcon className={styles.contractSectionIcon} />
+                        <Typography className={styles.contractSectionTitle}>Kontaktuppgifter</Typography>
+                      </span>
+                    </AccordionSummary>
+                    <AccordionDetails className={`${styles.contractSectionDetailsArea} ${!isEditingInfo ? styles.contractSectionDetailsAreaLocked : ""}`}>
+                      <Typography style={{ fontSize: 13, fontWeight: 600, color: "#2f3743", marginBottom: 10 }}>
+                        Fakturaadress
+                      </Typography>
+                      <div className={styles.contractModernFormGrid}>
+                        <TextField fullWidth size="small" label="Namn" value={draft.faktNamn} onChange={(e) => set("faktNamn", e.target.value)} style={{ gridColumn: "1 / -1" }} />
+                        <TextField fullWidth size="small" label="Adress" value={draft.faktAdress1} onChange={(e) => set("faktAdress1", e.target.value)} style={{ gridColumn: "1 / -1" }} />
+                        <TextField fullWidth size="small" label="Adress 2" value={draft.faktAdress2} onChange={(e) => set("faktAdress2", e.target.value)} style={{ gridColumn: "1 / -1" }} />
+                        <TextField fullWidth size="small" label="Postadress" value={draft.faktPostadress} onChange={(e) => set("faktPostadress", e.target.value)} />
+                        <TextField select fullWidth size="small" label="Land" value={draft.faktLand} onChange={(e) => set("faktLand", e.target.value)}>
+                          <MenuItem value="">—</MenuItem>
+                          <MenuItem value="SE">SE — Sverige</MenuItem>
+                          <MenuItem value="NO">NO — Norge</MenuItem>
+                          <MenuItem value="FI">FI — Finland</MenuItem>
+                          <MenuItem value="DK">DK — Danmark</MenuItem>
+                          <MenuItem value="DE">DE — Tyskland</MenuItem>
+                          <MenuItem value="EE">EE — Estland</MenuItem>
+                        </TextField>
+                      </div>
+
+                      <Divider className={styles.contractSectionDivider} />
+                      <div className={styles.contractModernFormGrid}>
+                        <TextField fullWidth size="small" label="Telefon" value={draft.telefon} onChange={(e) => set("telefon", e.target.value)} />
+                        <TextField fullWidth size="small" label="E-post" type="email" value={draft.epost} onChange={(e) => set("epost", e.target.value)} />
+                        <TextField fullWidth size="small" label="Leveransort" value={draft.leveransort} onChange={(e) => set("leveransort", e.target.value)} />
+                        <TextField fullWidth size="small" label="Postnummer" value={draft.postnummer} onChange={(e) => set("postnummer", e.target.value)} />
+                      </div>
+
+                      <div style={{ marginTop: 8 }}>
+                        <FormControlLabel
+                          control={<Checkbox size="small" checked={draft.samLeveransadress} onChange={(e) => set("samLeveransadress", e.target.checked)} />}
+                          label={<Typography style={{ fontSize: 13 }}>Använd samma leveransadress</Typography>}
+                        />
+                      </div>
+
+                      {!draft.samLeveransadress ? (
+                        <LeveransadressFields values={draft} onChange={set} />
+                      ) : null}
+                    </AccordionDetails>
+                  </Accordion>
+
+                  {/* ── Kundegenskapstyper ── */}
+                  <Accordion
+                    expanded={expandedSections.has("kundegenskaper")}
+                    onChange={(_, isExpanded) => toggleSection("kundegenskaper", isExpanded)}
+                    disableGutters
+                    elevation={0}
+                    className={styles.contractSectionAccordion}
+                  >
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />} className={styles.contractSectionSummary}>
+                      <span className={styles.contractSectionTitleRow}>
+                        <BadgeOutlinedIcon className={styles.contractSectionIcon} />
+                        <Typography className={styles.contractSectionTitle}>Kundegenskapstyper</Typography>
+                      </span>
+                    </AccordionSummary>
+                    <AccordionDetails className={`${styles.contractSectionDetailsArea} ${!isEditingInfo ? styles.contractSectionDetailsAreaLocked : ""}`}>
+                      <div className={styles.contractModernFormGrid}>
+                        <TextField fullWidth size="small" label="EORInr" value={draft.eorInr} onChange={(e) => set("eorInr", e.target.value)} />
+                        <TextField fullWidth size="small" label="Kedjans kundnr" value={draft.kedjansKundnr} onChange={(e) => set("kedjansKundnr", e.target.value)} />
+                        <TextField fullWidth size="small" label="KVK" value={draft.kvk} onChange={(e) => set("kvk", e.target.value)} />
+                        <TextField fullWidth size="small" label="Maersk kundnr" value={draft.maerskKundNr} onChange={(e) => set("maerskKundNr", e.target.value)} />
+                        <TextField fullWidth size="small" label="Medlemsnummer Norra Skog" value={draft.medlemsnummer} onChange={(e) => set("medlemsnummer", e.target.value)} />
+                        <TextField fullWidth size="small" label="NTN" value={draft.ntn} onChange={(e) => set("ntn", e.target.value)} />
+                        <TextField fullWidth size="small" label="PRI identitet" value={draft.priIdentitet} onChange={(e) => set("priIdentitet", e.target.value)} />
+                        <TextField fullWidth size="small" label="USCI" value={draft.usci} onChange={(e) => set("usci", e.target.value)} />
+                      </div>
+                    </AccordionDetails>
+                  </Accordion>
+
+                  {/* ── Kommentarer ── */}
+                  <Accordion
+                    expanded={expandedSections.has("kommentarer")}
+                    onChange={(_, isExpanded) => toggleSection("kommentarer", isExpanded)}
+                    disableGutters
+                    elevation={0}
+                    className={styles.contractSectionAccordion}
+                  >
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />} className={styles.contractSectionSummary}>
+                      <span className={styles.contractSectionTitleRow}>
+                        <CommentOutlinedIcon className={styles.contractSectionIcon} />
+                        <Typography className={styles.contractSectionTitle}>Kommentarer</Typography>
+                      </span>
+                    </AccordionSummary>
+                    <AccordionDetails className={`${styles.contractSectionDetailsArea} ${!isEditingInfo ? styles.contractSectionDetailsAreaLocked : ""}`}>
+                      <div className={styles.contractModernFormGrid}>
+                        <TextField fullWidth size="small" multiline rows={3} label="Kommentar (kund)" value={draft.kommentarKund} onChange={(e) => set("kommentarKund", e.target.value)} style={{ gridColumn: "1 / -1" }} />
+                        <TextField fullWidth size="small" multiline rows={3} label="Kommentar (Business support)" value={draft.kommentarBusinessSupport} onChange={(e) => set("kommentarBusinessSupport", e.target.value)} style={{ gridColumn: "1 / -1" }} />
+                        <TextField fullWidth size="small" multiline rows={3} label="Kommentar (innesäljare)" value={draft.kommentarInnesaljare} onChange={(e) => set("kommentarInnesaljare", e.target.value)} style={{ gridColumn: "1 / -1" }} />
+                        <TextField fullWidth size="small" multiline rows={3} label="Kommentar (säljare)" value={draft.kommentarSaljare} onChange={(e) => set("kommentarSaljare", e.target.value)} style={{ gridColumn: "1 / -1" }} />
                       </div>
                     </AccordionDetails>
                   </Accordion>
