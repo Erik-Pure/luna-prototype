@@ -5,7 +5,6 @@ import CommentOutlinedIcon from "@mui/icons-material/CommentOutlined";
 import ContactsOutlinedIcon from "@mui/icons-material/ContactsOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import FormatListBulletedOutlinedIcon from "@mui/icons-material/FormatListBulletedOutlined";
 import GavelOutlinedIcon from "@mui/icons-material/GavelOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import KeyboardDoubleArrowLeftIcon from "@mui/icons-material/KeyboardDoubleArrowLeft";
@@ -247,7 +246,7 @@ const CUSTOMER_SECTIONS: QuickNavSection[] = [
   { key: "allmant", label: "Allmänt" },
   { key: "villkor", label: "Villkor" },
   { key: "kontakt", label: "Kontaktuppgifter" },
-  { key: "kundegenskaper", label: "Kundegenskapstyper" },
+  { key: "kundegenskaper", label: "Externa ID-nummer för kund" },
   { key: "kommentarer", label: "Kommentarer" },
 ];
 
@@ -369,9 +368,6 @@ export function CustomerDetailView({ customerName, detail }: CustomerDetailViewP
               ))}
             actions={
             <>
-              <Button className={styles.contractQuickActionButton} size="small" startIcon={<FormatListBulletedOutlinedIcon fontSize="small" />}>
-                Restorderlista
-              </Button>
               <Button className={styles.contractQuickActionButton} size="small" startIcon={<SyncAltOutlinedIcon fontSize="small" />}>
                 Överför till Visma
               </Button>
@@ -751,7 +747,7 @@ export function CustomerDetailView({ customerName, detail }: CustomerDetailViewP
                     </AccordionDetails>
                   </Accordion>
 
-                  {/* ── Kundegenskapstyper ── */}
+                  {/* ── Externa ID-nummer för kund ── */}
                   <Accordion
                     expanded={expandedSections.has("kundegenskaper")}
                     onChange={(_, isExpanded) => toggleSection("kundegenskaper", isExpanded)}
@@ -762,7 +758,7 @@ export function CustomerDetailView({ customerName, detail }: CustomerDetailViewP
                     <AccordionSummary expandIcon={<ExpandMoreIcon />} className={styles.contractSectionSummary}>
                       <span className={styles.contractSectionTitleRow}>
                         <BadgeOutlinedIcon className={styles.contractSectionIcon} />
-                        <Typography className={styles.contractSectionTitle}>Kundegenskapstyper</Typography>
+                        <Typography className={styles.contractSectionTitle}>Externa ID-nummer för kund</Typography>
                       </span>
                     </AccordionSummary>
                     <AccordionDetails className={`${styles.contractSectionDetailsArea} ${!isEditingInfo ? styles.contractSectionDetailsAreaLocked : ""}`}>

@@ -319,19 +319,19 @@ export function CustomerListView({
                     );
                   }
 
-                  if (column.key === "fordran") {
-                    const fordranValue = row[column.key] ?? "-";
+                  if (column.key === "kortnamn") {
+                    const kortnamnValue = row[column.key] ?? "-";
                     if (row["varningsnivaFordran"] === "Hög") {
                       return (
-                        <Tooltip title={`Förfallen fordran — ${fordranValue}`} placement="top">
+                        <Tooltip title={`Förfallen fordran — ${row["fordran"] ?? "-"}`} placement="top">
                           <span className={`${styles.warningCellContent} ${styles.warningCellContentMedium}`}>
                             <WarningAmberOutlinedIcon className={styles.warningCellIcon} />
-                            <span className={styles.warningCellText}>{fordranValue}</span>
+                            <span className={styles.warningCellText}>{kortnamnValue}</span>
                           </span>
                         </Tooltip>
                       );
                     }
-                    return fordranValue;
+                    return kortnamnValue;
                   }
 
                   if (column.key === "limit") {

@@ -808,7 +808,7 @@ export function CustomerCreateView({ onSave, onCancel, initialDraft, title = "Ny
                 </AccordionDetails>
               </Accordion>
 
-              {/* ── Kundegenskapstyper ── */}
+              {/* ── Externa ID-nummer för kund ── */}
               <Accordion
                 expanded={expandedPanels.includes("kundegenskaper")}
                 onChange={() => togglePanel("kundegenskaper")}
@@ -819,7 +819,7 @@ export function CustomerCreateView({ onSave, onCancel, initialDraft, title = "Ny
                 <AccordionSummary expandIcon={<ExpandMoreIcon />} className={styles.contractSectionSummary}>
                   <span className={styles.contractSectionTitleRow}>
                     <BadgeOutlinedIcon className={styles.contractSectionIcon} />
-                    <Typography className={styles.contractSectionTitle}>Kundegenskapstyper</Typography>
+                    <Typography className={styles.contractSectionTitle}>Externa ID-nummer för kund</Typography>
                   </span>
                 </AccordionSummary>
                 <AccordionDetails className={styles.contractSectionDetailsArea}>
