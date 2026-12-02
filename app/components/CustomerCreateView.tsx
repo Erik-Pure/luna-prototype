@@ -29,7 +29,6 @@ import { LeveransadressFields } from "./shared/LeveransadressFields";
 import styles from "../page.module.scss";
 
 export type NewCustomerDraft = {
-  land: string;
   kortnamn: string;
   tillhor: string;
   giltigFrom: string;
@@ -102,7 +101,6 @@ export type NewCustomerDraft = {
 };
 
 const emptyDraft: NewCustomerDraft = {
-  land: "",
   kortnamn: "",
   tillhor: "",
   giltigFrom: "",
@@ -217,7 +215,6 @@ export function CustomerCreateView({ onSave, onCancel, initialDraft, title = "Ny
   const bonusIsSet = Number(draft.bonus) > 0;
 
   const canSave = isEdit || (
-    draft.land !== "" &&
     draft.kortnamn.trim() !== "" &&
     draft.kategori !== "" &&
     draft.sprak !== "" &&
@@ -315,22 +312,6 @@ export function CustomerCreateView({ onSave, onCancel, initialDraft, title = "Ny
                 <AccordionDetails className={styles.contractSectionDetailsArea}>
 
                   <div className={styles.contractModernFormGrid}>
-                    <TextField
-                      select fullWidth size="small"
-                      label="Land *"
-                      value={draft.land}
-                      onChange={(e) => update("land", e.target.value)}
-                      className={styles.lineItemRequiredControl}
-                    >
-                      <MenuItem value="">— Välj —</MenuItem>
-                      <MenuItem value="SE">Sverige</MenuItem>
-                      <MenuItem value="NO">Norge</MenuItem>
-                      <MenuItem value="FI">Finland</MenuItem>
-                      <MenuItem value="DK">Danmark</MenuItem>
-                      <MenuItem value="DE">Tyskland</MenuItem>
-                      <MenuItem value="EE">Estland</MenuItem>
-                    </TextField>
-
                     <TextField
                       fullWidth size="small"
                       label="Kortnamn *"

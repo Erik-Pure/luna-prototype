@@ -95,7 +95,6 @@ export function requestCustomerFordranTab() {
 
 type CustomerDraft = {
   // Allmänt
-  land: string;
   kortnamn: string;
   tillhor: string;
   giltigFrom: string;
@@ -166,7 +165,6 @@ type CustomerDraft = {
 };
 
 const INITIAL_DRAFT: CustomerDraft = {
-  land: "",
   kortnamn: "",
   tillhor: "",
   giltigFrom: "",
@@ -257,7 +255,6 @@ function buildCustomerDraftFromDetail(detail: CustomerDetailData | null, custome
   }
   return {
     ...INITIAL_DRAFT,
-    land: detail.country,
     kortnamn: detail.kortnamn,
     giltigFrom: detail.giltiFran,
     giltigTom: detail.giltigTom,
@@ -486,15 +483,6 @@ export function CustomerDetailView({ customerName, detail }: CustomerDetailViewP
                     </AccordionSummary>
                     <AccordionDetails className={`${styles.contractSectionDetailsArea} ${!isEditingInfo ? styles.contractSectionDetailsAreaLocked : ""}`}>
                       <div className={styles.contractModernFormGrid}>
-                        <TextField select fullWidth size="small" label="Land *" value={draft.land} onChange={(e) => set("land", e.target.value)}>
-                          <MenuItem value="">—</MenuItem>
-                          <MenuItem value="SE">Sverige</MenuItem>
-                          <MenuItem value="NO">Norge</MenuItem>
-                          <MenuItem value="FI">Finland</MenuItem>
-                          <MenuItem value="DK">Danmark</MenuItem>
-                          <MenuItem value="DE">Tyskland</MenuItem>
-                          <MenuItem value="EE">Estland</MenuItem>
-                        </TextField>
                         <TextField fullWidth size="small" label="Kortnamn *" value={draft.kortnamn} onChange={(e) => set("kortnamn", e.target.value)} />
 
                         <TillhorSelect value={draft.tillhor} onChange={(v) => set("tillhor", v)} />
